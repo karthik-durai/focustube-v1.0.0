@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusTube Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="top-header">
+      <div>
+        <h1>FocusTube Settings</h1>
+        <p class="subtitle">Strict local rules for educational YouTube. Zero API keys, zero Shorts, zero rabbit holes.</p>
+      </div>
+      <div class="lock-pill" id="lockPill">Unlocked</div>
+    </header>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <!-- Commitment Lock -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Commitment Lock</h2>
+        <span class="hint">While locked, you can still tighten rules or block channels, but cannot disable FocusTube or add loopholes.</span>
+      </div>
+      <div class="lock-controls">
+        <button class="btn btn-amber" data-lock-hours="1">Lock 1 Hour</button>
+        <button class="btn btn-amber" data-lock-hours="24">Lock 24 Hours</button>
+        <button class="btn btn-amber" data-lock-hours="72">Lock 3 Days</button>
+        <button class="btn btn-amber" data-lock-hours="168">Lock 7 Days</button>
+      </div>
+    </section>
+
+    <!-- Full Focus Layout Cleanup -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Full Focus Layout Cleanup</h2>
+        <span class="hint">Removes algorithmic surfaces while keeping search and course playlists working.</span>
+      </div>
+      <div class="toggles-grid">
+        <label class="toggle-row">
+          <input type="checkbox" id="optEnabled" />
+          <div>
+            <div class="toggle-title">Enable FocusTube</div>
+            <div class="toggle-desc">Master switch for blocking and layout cleanup</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optBlockShorts" />
+          <div>
+            <div class="toggle-title">Block All Shorts</div>
+            <div class="toggle-desc">Blocks /shorts/* pages, shelves, sidebar tab, and Shorts in search</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optHideHomepage" />
+          <div>
+            <div class="toggle-title">Replace Homepage with Focus Search</div>
+            <div class="toggle-desc">Hides algorithmic feed and shows a clean search screen</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optHideSidebar" />
+          <div>
+            <div class="toggle-title">Hide Sidebar Recommendations</div>
+            <div class="toggle-desc">Removes related videos on watch pages while keeping lecture playlists</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optHideEndScreens" />
+          <div>
+            <div class="toggle-title">Hide End Screens &amp; Autoplay</div>
+            <div class="toggle-desc">Stops suggested video tiles and auto-next countdowns</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optHideNotifications" />
+          <div>
+            <div class="toggle-title">Hide Notification Bell</div>
+            <div class="toggle-desc">Removes red notification badges in the YouTube top bar</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optHideComments" />
+          <div>
+            <div class="toggle-title">Hide Comments Section</div>
+            <div class="toggle-desc">Optional: hide video comments (leave off if you use lecture timestamps)</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optBlockUnknown" />
+          <div>
+            <div class="toggle-title">Strict Mode (Block Unknown Category)</div>
+            <div class="toggle-desc">Block videos if YouTube category metadata cannot be verified</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Allowed YouTube Categories -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Allowed YouTube Categories</h2>
+        <span class="hint">Videos outside these categories are blocked unless their channel or topic keyword is allowlisted below.</span>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </section>
+
+    <!-- Channels -->
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Allowed Educational Channels</h2>
+          <span class="hint">Always allowed, even if uploaded under "People &amp; Blogs". Paste @handle, channel name, or URL.</span>
+        </div>
+        <form class="add-form" id="formAllowedChannels">
+          <input type="text" id="inputAllowedChannel" placeholder="e.g. @3blue1brown or MIT OpenCourseWare" />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+        <div class="chip-list" id="listAllowedChannels"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Blocked Channels</h2>
+          <span class="hint">Always blocked, even if tagged "Education" or "Science &amp; Technology".</span>
+        </div>
+        <form class="add-form" id="formBlockedChannels">
+          <input type="text" id="inputBlockedChannel" placeholder="e.g. @channelhandle or Channel Name" />
+          <button type="submit" class="btn btn-danger">Block</button>
+        </form>
+        <div class="chip-list" id="listBlockedChannels"></div>
+      </section>
+    </div>
+
+    <!-- Keywords -->
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Allowed Topic Keywords (Optional)</h2>
+          <span class="hint">Videos with these words in the title pass even if miscategorized (e.g. "MIT", "lecture", "CS50").</span>
+        </div>
+        <form class="add-form" id="formAllowedKeywords">
+          <input type="text" id="inputAllowedKeyword" placeholder="e.g. lecture, calculus, system design" />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+        <div class="chip-list" id="listAllowedKeywords"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Blocked Title Keywords</h2>
+          <span class="hint">Blocks clickbait/entertainment videos even inside allowed categories.</span>
+        </div>
+        <form class="add-form" id="formBlockedKeywords">
+          <input type="text" id="inputBlockedKeyword" placeholder="e.g. reaction, prank, drama, vlog" />
+          <button type="submit" class="btn btn-danger">Block</button>
+        </form>
+        <div class="chip-list" id="listBlockedKeywords"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="defaults.js"></script>
+  <script src="classifier.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

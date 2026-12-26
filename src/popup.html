@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusTube</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot" id="statusDot"></span>
+        <div>
+          <div class="brand-name">FocusTube</div>
+          <div class="brand-sub" id="statusText">Active</div>
+        </div>
+      </div>
+      <label class="switch" title="Toggle FocusTube">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="lock-banner" id="lockBanner" hidden>
+      <span class="lock-icon">&#128274;</span>
+      <span id="lockBannerText">Locked</span>
+    </div>
+
+    <section class="card" id="currentVideoCard" hidden>
+      <div class="section-label">Current Video</div>
+      <div class="video-title" id="videoTitle"></div>
+      <div class="video-meta" id="videoMeta"></div>
+      <div class="video-decision" id="videoDecision"></div>
+      <div class="video-actions">
+        <button class="btn btn-danger" id="btnBlockChannel">Block channel</button>
+        <button class="btn btn-secondary" id="btnAllowChannel" hidden>Allow channel</button>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat">
+        <div class="stat-value" id="statVideosBlocked">0</div>
+        <div class="stat-label">Videos Blocked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="statShortsBlocked">0</div>
+        <div class="stat-label">Shorts Blocked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="statAllowed">0</div>
+        <div class="stat-label">Educational</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Commitment Lock (prevent turning off)</div>
+      <div class="lock-buttons">
+        <button class="btn btn-lock" data-hours="1">1h</button>
+        <button class="btn btn-lock" data-hours="24">24h</button>
+        <button class="btn btn-lock" data-hours="72">3d</button>
+        <button class="btn btn-lock" data-hours="168">7d</button>
+      </div>
+    </section>
+
+    <div class="message" id="feedbackMsg" hidden></div>
+
+    <footer class="footer">
+      <button class="btn btn-primary full-width" id="btnOpenOptions">Open Full Settings</button>
+    </footer>
+  </div>
+
+  <script src="defaults.js"></script>
+  <script src="classifier.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
